@@ -257,7 +257,8 @@ def load_split(
     dtype=tf.float32,
     image_size=224,
     shuffle_rng=None,
-    tfds_dataset_name='imagenet2012:5.*.*'):  # pyformat: disable
+    tfds_dataset_name='imagenet2012:5.*.*',
+):
   """Creates a split from the ImageNet dataset using TensorFlow Datasets.
 
   The dataset returned by this function will repeat forever if split == 'train',
@@ -373,7 +374,7 @@ def load_split(
       per_batch_mixup_rng = tf.random.experimental.stateless_fold_in(
           mixup_rng, batch_index
       )
-      (inputs, targets) = image_preprocessing.mixup_tf(
+      inputs, targets = image_preprocessing.mixup_tf(
           per_batch_mixup_rng,
           batch['inputs'],
           batch['targets'],
